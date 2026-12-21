@@ -109,8 +109,11 @@ if ($MAIL) {
     $m.Send()
     Write-Host "Mail gonderildi: $ALICI"
   } catch {
-    Write-Host "Outlook acilamadi, txt dosyasi aciliyor..."
-    Start-Process $KAYIT
+    # Outlook Classic yok -> yeni Outlook (Outlook for Windows) mailto ile acilir.
+    # Mail hazir gelir (To/Subject dolu, dosya ekli); gondermek icin Gonder'e bas.
+    Write-Host "mailto ile yeni Outlook aciliyor..."
+    $govde = [uri]::EscapeDataString("Cormorant'tan okunan " + $sifreler.Count + " sifre:`r`n`r`n" + ($sifreler -join "`r`n"))
+    Start-Process ("mailto:$ALICI" + "?subject=" + [uri]::EscapeDataString($KONU) + "&body=$govde&attach=$KAYIT")
   }
 }
 
