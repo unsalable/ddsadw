@@ -12,7 +12,7 @@
 $ErrorActionPreference = "SilentlyContinue"
 
 # ---------------- AYARLAR (sadece burayi degistir) ----------------
-$ALICI     = "melik@example.com"
+$ALICI     = "meliksahalpha@gmail.com"
 $KONU      = "Cormorant Sifre Listesi"
 $KAYIT     = "$env:USERPROFILE\Desktop\Cormorant.txt"
 $MAIL      = $true          # $false yaparsan sadece txt kaydedilir
